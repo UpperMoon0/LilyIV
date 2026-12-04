@@ -119,6 +119,9 @@ services:
     image: hashicorp/consul:latest
     container_name: consul
     restart: unless-stopped
+    # Keep headroom above the measured Cloud-1 service discovery peak.
+    mem_limit: 512m
+    memswap_limit: 640m
     ports:
       - "127.0.0.1:8500:8500"
       - "127.0.0.1:8600:8600/udp"
